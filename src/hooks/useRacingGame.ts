@@ -44,7 +44,6 @@ const getDriveKey = (key: string): DriveKey | null => {
 export const useRacingGame = (canvasRef: RefObject<HTMLCanvasElement | null>) => {
   const [laps, setLaps] = useState<Lap[]>([]);
   const [currentSector, setCurrentSector] = useState<1 | 2 | 3>(1);
-  const [lapStartTime, setLapStartTime] = useState<number>(0);
   const [sectorTimes, setSectorTimes] = useState<Partial<SectorTimes>>({});
   const [bestSectors, setBestSectors] = useState<Partial<SectorTimes>>({});
   const [sessionBestSectors, setSessionBestSectors] = useState<Partial<SectorTimes>>({});
@@ -109,7 +108,7 @@ export const useRacingGame = (canvasRef: RefObject<HTMLCanvasElement | null>) =>
     setCurrentSector(1);
     setSectorTimes({});
     setCurrentDisplayTime(0);
-    setLapStartTime(now);
+
     lastSectorTimestamp.current = now;
     setIsPaused(false);
     setHasStarted(true);
@@ -148,7 +147,7 @@ export const useRacingGame = (canvasRef: RefObject<HTMLCanvasElement | null>) =>
     resetCar();
     setLaps([]);
     setCurrentSector(1);
-    setLapStartTime(0);
+
     setSectorTimes({});
     setBestSectors({});
     setSessionBestSectors({});
@@ -379,7 +378,7 @@ export const useRacingGame = (canvasRef: RefObject<HTMLCanvasElement | null>) =>
 
       // Reset for next lap
       lapStartTimeRef.current = now;
-      setLapStartTime(now);
+
       currentSectorRef.current = 1;
       setCurrentSector(1);
       sectorTimesRef.current = {};
