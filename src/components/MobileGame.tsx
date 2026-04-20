@@ -1,13 +1,8 @@
 import React from 'react';
-import { MobileLayout } from './mobile/templates/MobileLayout';
-import { MobileComingSoon } from './mobile/organisms/MobileComingSoon';
+import { FruitNinjaGame } from './shared/organisms/FruitNinjaGame';
 
 const MobileGame: React.FC = () => {
-  return (
-    <MobileLayout>
-      <MobileComingSoon />
-    </MobileLayout>
-  );
+  return <FruitNinjaGame />;
 };
 
 export default MobileGame;

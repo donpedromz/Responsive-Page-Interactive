@@ -816,7 +816,7 @@ const drawPauseOverlay = (ctx: CanvasRenderingContext2D, width: number, height: 
   ctx.textAlign = 'left';
 };
 
-const drawWrongWayAlert = (ctx: CanvasRenderingContext2D, width: number, _height: number, _cockpitHeight: number) => {
+const drawWrongWayAlert = (ctx: CanvasRenderingContext2D, width: number) => {
   const cx = width / 2;
   const cy = 45; // Top center position
 
@@ -933,6 +933,6 @@ export function drawCanvasHUD(ctx: CanvasRenderingContext2D, state: CanvasHudSta
   }
 
   if (state.wrongWayStatus === 2 && state.isGameRunning && !state.isPaused) {
-    drawWrongWayAlert(ctx, width, height, cockpitHeight);
+    drawWrongWayAlert(ctx, width);
   }
 }

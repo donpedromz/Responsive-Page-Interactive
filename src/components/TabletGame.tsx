@@ -1,13 +1,8 @@
 import React from 'react';
-import { TabletLayout } from './tablet/templates/TabletLayout';
-import { TabletComingSoon } from './tablet/organisms/TabletComingSoon';
+import { FruitNinjaGame } from './shared/organisms/FruitNinjaGame';
 
 const TabletGame: React.FC = () => {
-  return (
-    <TabletLayout>
-      <TabletComingSoon />
-    </TabletLayout>
-  );
+  return <FruitNinjaGame />;
 };
 
 export default TabletGame;

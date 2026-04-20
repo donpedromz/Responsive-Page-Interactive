@@ -652,7 +652,7 @@ export const useRacingGame = (canvasRef: RefObject<HTMLCanvasElement | null>) =>
         drawScenery(ctx);
         drawMarkings(ctx);
         drawParticles(ctx, particlesRef.current);
-        drawCar(ctx, carRef.current, TEAMS[selectedTeamIndex]);
+        drawCar(ctx, carRef.current, hudStateRef.current.selectedTeam);
 
         ctx.restore();
 
